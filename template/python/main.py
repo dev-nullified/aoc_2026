@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from time import perf_counter
 
 
 def part1(data: str) -> int | str | None:
@@ -19,8 +20,12 @@ def part1(data: str) -> int | str | None:
     return None
 
 
+
+
 def part2(data: str) -> int | str | None:
     return None
+
+
 
 
 def main() -> None:
@@ -42,8 +47,10 @@ def main() -> None:
 
     for part, solve in enumerate((part1, part2), start=1):
         if args.part is None or args.part == part:
+            started = perf_counter()
             answer = solve(data)
-            print(f"Part {part}: {'TODO' if answer is None else answer}")
+            elapsed_ms = (perf_counter() - started) * 1_000
+            print(f"Part {part}: {'TODO' if answer is None else answer} ({elapsed_ms:.3f} ms)")
 
 
 if __name__ == "__main__":
